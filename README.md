@@ -206,5 +206,3 @@ Future development may include weekly progress summaries, study goals, and visua
 ## Author
 
 Trisha Singh
-
-CS 193 – Purdue University
