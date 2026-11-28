@@ -10,135 +10,146 @@ import java.util.HashMap;
 import java.time.format.DateTimeParseException;
 
 public class StudyTrack {
+
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
         ArrayList<StudySession> sessions = new ArrayList<>();
-        try {
-    BufferedReader reader = new BufferedReader(
-        new FileReader("sessions.csv")
-    );
 
-    String line;
+        // Load previously saved sessions
+        try (BufferedReader reader = new BufferedReader(
+                new FileReader("sessions.csv"))) {
 
-    while ((line = reader.readLine()) != null) {
-        String[] parts = line.split(",");
+            String line;
 
-        if (parts.length == 3) {
-          try {
-    String subject = parts[0];
-    LocalDate date = LocalDate.parse(parts[1]);
-    int duration = Integer.parseInt(parts[2]);
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split(",", -1);
 
-    if (subject.trim().isEmpty() || duration <= 0) {
-        System.out.println("Skipping invalid saved session.");
-        continue;
-    }
+                if (parts.length != 3) {
+                    System.out.println("Skipping invalid saved session.");
+                    continue;
+                }
 
-    StudySession session = new StudySession(
-        subject, date, duration
-    );
+                try {
+                    String subject = parts[0];
+                    LocalDate date = LocalDate.parse(parts[1]);
+                    int duration = Integer.parseInt(parts[2]);
 
-    sessions.add(session);
+                    if (subject.trim().isEmpty() || duration <= 0) {
+                        System.out.println("Skipping invalid saved session.");
+                        continue;
+                    }
 
-} catch (DateTimeParseException | NumberFormatException e) {
-    System.out.println("Skipping invalid saved session.");
-}
+                    StudySession session = new StudySession(
+                        subject, date, duration
+                    );
+
+                    sessions.add(session);
+
+                } catch (DateTimeParseException | NumberFormatException e) {
+                    System.out.println("Skipping invalid saved session.");
+                }
+            }
+
+        } catch (java.io.FileNotFoundException e) {
+            System.out.println("No previous sessions found.");
+
+        } catch (IOException e) {
+            System.out.println("Error loading sessions.");
         }
-    }
-
-    reader.close();
-
-} catch (java.io.FileNotFoundException e) {
-    System.out.println("No previous sessions found.");
-
-} catch (IOException e) {
-    System.out.println("Error loading sessions.");
-}
 
         int choice = 0;
 
         while (choice != 4) {
+
             System.out.println("\n===== STUDYTRACK =====");
             System.out.println("1. Add Study Session");
             System.out.println("2. View Study Sessions");
             System.out.println("3. View Study Statistics");
             System.out.println("4. Exit");
 
-   System.out.print("Enter your choice: ");
+            System.out.print("Enter your choice: ");
 
-if (scanner.hasNextInt()) {
-    choice = scanner.nextInt();
-} else {
-    System.out.println("Invalid input. Please enter a number.");
-    scanner.nextLine();
-    continue;
-}
+            if (scanner.hasNextInt()) {
+                choice = scanner.nextInt();
+            } else {
+                System.out.println("Invalid input. Please enter a number.");
+                scanner.nextLine();
+                continue;
+            }
+
             switch (choice) {
-              case 1:
-    scanner.nextLine();
 
-    System.out.print("Enter subject: ");
-    String subject = scanner.nextLine();
+                case 1:
+                    scanner.nextLine();
+
+                    System.out.print("Enter subject: ");
+                    String subject = scanner.nextLine();
+
                     if (subject.trim().isEmpty()) {
-    System.out.println("Subject cannot be empty.");
-    break;
-}
+                        System.out.println("Subject cannot be empty.");
+                        break;
+                    }
 
-if (subject.contains(",")) {
-    System.out.println("Subject cannot contain commas.");
-    break;
-}
+                    if (subject.contains(",")) {
+                        System.out.println("Subject cannot contain commas.");
+                        break;
+                    }
 
-System.out.print("Enter date (YYYY-MM-DD): ");
+                    System.out.print("Enter date (YYYY-MM-DD): ");
 
-LocalDate date;
+                    LocalDate date;
 
-try {
-    date = LocalDate.parse(scanner.nextLine());
-} catch (DateTimeParseException e) {
-    System.out.println("Invalid date. Use YYYY-MM-DD.");
-    break;
-}
+                    try {
+                        date = LocalDate.parse(scanner.nextLine());
+                    } catch (DateTimeParseException e) {
+                        System.out.println("Invalid date. Use YYYY-MM-DD.");
+                        break;
+                    }
 
-System.out.print("Enter duration (minutes): ");
+                    System.out.print("Enter duration (minutes): ");
 
-if (!scanner.hasNextInt()) {
-    System.out.println("Invalid duration. Enter a number.");
-    scanner.nextLine();
-    break;
-}
+                    if (!scanner.hasNextInt()) {
+                        System.out.println("Invalid duration. Enter a number.");
+                        scanner.nextLine();
+                        break;
+                    }
 
-int duration = scanner.nextInt();
+                    int duration = scanner.nextInt();
 
-if (duration <= 0) {
-    System.out.println("Duration must be greater than zero.");
-    break;
-}
+                    if (duration <= 0) {
+                        System.out.println("Duration must be greater than zero.");
+                        break;
+                    }
 
-    StudySession session = new StudySession(subject, date, duration);
+                    StudySession session = new StudySession(
+                        subject, date, duration
+                    );
 
-    try {
-        PrintWriter writer = new PrintWriter(
-            new FileWriter("sessions.csv", true)
-        );
+                    // Save the new session to the CSV file
+                    try (PrintWriter writer = new PrintWriter(
+                            new FileWriter("sessions.csv", true))) {
 
-        writer.println(
-            session.getSubject() + "," +
-            session.getDate() + "," +
-            session.getDuration()
-        );
+                        writer.println(
+                            session.getSubject() + "," +
+                            session.getDate() + "," +
+                            session.getDuration()
+                        );
 
-        writer.close();
-        sessions.add(session);
+                        writer.flush();
 
-        System.out.println("Study session saved!");
+                        if (writer.checkError()) {
+                            System.out.println("Error saving study session.");
+                        } else {
+                            sessions.add(session);
+                            System.out.println("Study session saved!");
+                        }
 
-    } catch (IOException e) {
-        System.out.println("Error saving study session.");
-    }
+                    } catch (IOException e) {
+                        System.out.println("Error saving study session.");
+                    }
 
-    break;
+                    break;
 
                 case 2:
                     if (sessions.isEmpty()) {
@@ -156,31 +167,33 @@ if (duration <= 0) {
                     }
                     break;
 
-                            case 3:
-                HashMap<String, Integer> totals = new HashMap<>();
-            
-                for (StudySession s : sessions) {
-                    String name = s.getSubject();
-                    int minutes = s.getDuration();
-            
-                    int previous = totals.getOrDefault(name, 0);
-                    totals.put(name, previous + minutes);
-                }
-            
-                System.out.println("\n===== STUDY STATISTICS =====");
-            
-                if (totals.isEmpty()) {
-                    System.out.println("No study sessions found.");
-                } else {
-                    for (String subjectName : totals.keySet()) {
+                case 3:
+                    HashMap<String, Integer> totals = new HashMap<>();
+
+                    for (StudySession s : sessions) {
+                        String name = s.getSubject();
+                        int minutes = s.getDuration();
+
+                        int previous = totals.getOrDefault(name, 0);
+                        totals.put(name, previous + minutes);
+                    }
+
+                    System.out.println("\n===== STUDY STATISTICS =====");
+
+                    if (totals.isEmpty()) {
+                        System.out.println("No study sessions found.");
+                    } else {
+                        for (String subjectName : totals.keySet()) {
                             int totalMinutes = totals.get(subjectName);
                             double hours = totalMinutes / 60.0;
-                        
-                            System.out.println(subjectName + ": " + hours + " hours");
+
+                            System.out.println(
+                                subjectName + ": " + hours + " hours"
+                            );
                         }
-                }
-            
-                break;
+                    }
+
+                    break;
 
                 case 4:
                     System.out.println("Goodbye!");
