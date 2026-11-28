@@ -7,6 +7,7 @@ import java.util.Scanner;
 import java.util.ArrayList;
 import java.time.LocalDate;
 import java.util.HashMap;
+import java.time.format.DateTimeParseException;
 
 public class StudyTrack {
     public static void main(String[] args) {
@@ -54,9 +55,15 @@ public class StudyTrack {
             System.out.println("3. View Study Statistics");
             System.out.println("4. Exit");
 
-            System.out.print("Enter your choice: ");
-            choice = scanner.nextInt();
+   System.out.print("Enter your choice: ");
 
+if (scanner.hasNextInt()) {
+    choice = scanner.nextInt();
+} else {
+    System.out.println("Invalid input. Please enter a number.");
+    scanner.nextLine();
+    continue;
+}
             switch (choice) {
               case 1:
     scanner.nextLine();
@@ -64,11 +71,31 @@ public class StudyTrack {
     System.out.print("Enter subject: ");
     String subject = scanner.nextLine();
 
-    System.out.print("Enter date (YYYY-MM-DD): ");
-    LocalDate date = LocalDate.parse(scanner.nextLine());
+System.out.print("Enter date (YYYY-MM-DD): ");
 
-    System.out.print("Enter duration (minutes): ");
-    int duration = scanner.nextInt();
+LocalDate date;
+
+try {
+    date = LocalDate.parse(scanner.nextLine());
+} catch (DateTimeParseException e) {
+    System.out.println("Invalid date. Use YYYY-MM-DD.");
+    break;
+}
+
+System.out.print("Enter duration (minutes): ");
+
+if (!scanner.hasNextInt()) {
+    System.out.println("Invalid duration. Enter a number.");
+    scanner.nextLine();
+    break;
+}
+
+int duration = scanner.nextInt();
+
+if (duration <= 0) {
+    System.out.println("Duration must be greater than zero.");
+    break;
+}
 
     StudySession session = new StudySession(subject, date, duration);
 
