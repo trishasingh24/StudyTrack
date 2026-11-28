@@ -30,7 +30,7 @@ A `HashMap` is used to calculate the total study duration for each subject and c
 
 ### System Diagram
 
-![StudyTrack System Diagram](StudyTrack%20Diagram.drawio.png)
+![StudyTrack System Diagram](./StudyTrack%20Java%20Flowchart.png)
 
 The diagram illustrates the application's menu navigation, input validation, CSV storage, and study statistics.
 
