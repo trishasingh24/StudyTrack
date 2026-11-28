@@ -25,15 +25,25 @@ public class StudyTrack {
         String[] parts = line.split(",");
 
         if (parts.length == 3) {
-            String subject = parts[0];
-            LocalDate date = LocalDate.parse(parts[1]);
-            int duration = Integer.parseInt(parts[2]);
+          try {
+    String subject = parts[0];
+    LocalDate date = LocalDate.parse(parts[1]);
+    int duration = Integer.parseInt(parts[2]);
 
-            StudySession session = new StudySession(
-                subject, date, duration
-            );
+    if (subject.trim().isEmpty() || duration <= 0) {
+        System.out.println("Skipping invalid saved session.");
+        continue;
+    }
 
-            sessions.add(session);
+    StudySession session = new StudySession(
+        subject, date, duration
+    );
+
+    sessions.add(session);
+
+} catch (DateTimeParseException | NumberFormatException e) {
+    System.out.println("Skipping invalid saved session.");
+}
         }
     }
 
@@ -70,6 +80,15 @@ if (scanner.hasNextInt()) {
 
     System.out.print("Enter subject: ");
     String subject = scanner.nextLine();
+                    if (subject.trim().isEmpty()) {
+    System.out.println("Subject cannot be empty.");
+    break;
+}
+
+if (subject.contains(",")) {
+    System.out.println("Subject cannot contain commas.");
+    break;
+}
 
 System.out.print("Enter date (YYYY-MM-DD): ");
 
