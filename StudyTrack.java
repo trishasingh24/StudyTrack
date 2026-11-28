@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.time.LocalDate;
+import java.util.HashMap;
 
 public class StudyTrack {
     public static void main(String[] args) {
@@ -109,9 +110,31 @@ public class StudyTrack {
                     }
                     break;
 
-                case 3:
-                    System.out.println("Statistics coming soon!");
-                    break;
+                            case 3:
+                HashMap<String, Integer> totals = new HashMap<>();
+            
+                for (StudySession s : sessions) {
+                    String name = s.getSubject();
+                    int minutes = s.getDuration();
+            
+                    int previous = totals.getOrDefault(name, 0);
+                    totals.put(name, previous + minutes);
+                }
+            
+                System.out.println("\n===== STUDY STATISTICS =====");
+            
+                if (totals.isEmpty()) {
+                    System.out.println("No study sessions found.");
+                } else {
+                    for (String subjectName : totals.keySet()) {
+                            int totalMinutes = totals.get(subjectName);
+                            double hours = totalMinutes / 60.0;
+                        
+                            System.out.println(subjectName + ": " + hours + " hours");
+                        }
+                }
+            
+                break;
 
                 case 4:
                     System.out.println("Goodbye!");
