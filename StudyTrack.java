@@ -1,3 +1,4 @@
+
 import java.io.PrintWriter;
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -6,6 +7,7 @@ import java.io.IOException;
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.time.LocalDate;
+import java.time.DayOfWeek;
 import java.util.HashMap;
 import java.time.format.DateTimeParseException;
 
@@ -67,6 +69,7 @@ public class StudyTrack {
             System.out.println("2. View Study Sessions");
             System.out.println("3. View Study Statistics");
             System.out.println("4. Exit");
+            System.out.println("5. Weekly Study Summary");
 
             System.out.print("Enter your choice: ");
 
@@ -197,6 +200,56 @@ public class StudyTrack {
 
                 case 4:
                     System.out.println("Goodbye!");
+                    break;
+
+                case 5:
+                    // Find the Monday and Sunday of the current week
+                    LocalDate today = LocalDate.now();
+                    LocalDate monday = today.with(DayOfWeek.MONDAY);
+                    LocalDate sunday = today.with(DayOfWeek.SUNDAY);
+
+                    HashMap<String, Integer> weeklyTotals = new HashMap<>();
+                    int weeklyMinutes = 0;
+
+                    // Count only sessions from the current week
+                    for (StudySession s : sessions) {
+                        LocalDate sessionDate = s.getDate();
+
+                        if (!sessionDate.isBefore(monday) &&
+                            !sessionDate.isAfter(sunday)) {
+
+                            String name = s.getSubject();
+                            int minutes = s.getDuration();
+
+                            int previous = weeklyTotals.getOrDefault(name, 0);
+                            weeklyTotals.put(name, previous + minutes);
+
+                            weeklyMinutes += minutes;
+                        }
+                    }
+
+                    System.out.println("\n===== WEEKLY STUDY SUMMARY =====");
+                    System.out.println("Week: " + monday + " to " + sunday);
+
+                    if (weeklyTotals.isEmpty()) {
+                        System.out.println("No study sessions this week.");
+                    } else {
+                        for (String subjectName : weeklyTotals.keySet()) {
+                            int totalMinutes = weeklyTotals.get(subjectName);
+                            double hours = totalMinutes / 60.0;
+
+                            System.out.println(
+                                subjectName + ": " + hours + " hours"
+                            );
+                        }
+
+                        double totalHours = weeklyMinutes / 60.0;
+
+                        System.out.println(
+                            "\nTotal this week: " + totalHours + " hours"
+                        );
+                    }
+
                     break;
 
                 default:
