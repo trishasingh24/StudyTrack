@@ -38,7 +38,7 @@ The Weekly Study Summary uses `LocalDate` and `DayOfWeek` to identify the curren
 
 ### System Diagram
 
-![StudyTrack System Diagram](./StudyTrack%20FlowChart.png)
+![StudyTrack System Diagram](./StudyTrack%20Flowchart%20Final.png)
 
 The diagram illustrates the application's overall workflow, including loading saved sessions, menu navigation, input validation, CSV storage, subject-wise statistics, and the additional Weekly Study Summary feature.
 
