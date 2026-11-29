@@ -1,3 +1,4 @@
+
 # StudyTrack – Java Study Hours Tracker
 
 StudyTrack is a Java command-line application that helps students record their study sessions, track study time, and understand how much time they spend studying different subjects.
@@ -26,7 +27,7 @@ The application uses two Java classes:
 
 An `ArrayList` stores study sessions while the application is running. Each session is also saved to a local CSV file named `sessions.csv`, allowing previous records to be loaded when the application restarts.
 
-A `HashMap` is used to calculate the total study duration for each subject and convert the results into hours.
+A `HashMap` calculates the total study duration for each subject and converts the results into hours.
 
 ### System Diagram
 
@@ -45,7 +46,7 @@ The diagram illustrates the application's menu navigation, input validation, CSV
 - **PrintWriter and FileWriter:** Save study sessions to CSV
 - **LocalDate:** Handles study session dates
 - **HashMap:** Calculates subject-wise study totals
-- **Git and GitHub:** Version control and project documentation
+- **Git and GitHub:** Version control and documentation
 - **Data Storage:** Local CSV file (`sessions.csv`)
 - **External APIs:** None
 
