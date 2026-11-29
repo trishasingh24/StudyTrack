@@ -53,9 +53,9 @@ The diagram illustrates the application's menu navigation, input validation, CSV
 
 ### Requirements
 
-- Java Development Kit (JDK) installed
-- Git installed
-- A terminal or Java-compatible development environment
+- Java Development Kit (JDK)
+- Git
+- Terminal or Visual Studio Code
 
 ### Step 1: Clone the Repository
 
@@ -63,11 +63,6 @@ Open Terminal and run:
 
 ```bash
 git clone https://github.com/trishasingh24/StudyTrack.git
-```
-
-Navigate into the project folder:
-
-```bash
 cd StudyTrack
 ```
 
@@ -83,7 +78,7 @@ javac StudyTrack.java StudySession.java
 java StudyTrack
 ```
 
-The application should display its main menu.
+The application will display its main menu.
 
 No additional libraries or API keys are required.
 
@@ -140,7 +135,7 @@ Goodbye!
 
 ## Data Storage
 
-Study sessions are stored in `sessions.csv`.
+Study sessions are stored in a local CSV file named `sessions.csv`.
 
 Each record contains the subject, date, and duration in minutes.
 
@@ -152,7 +147,9 @@ Mathematics,2026-11-28,60
 Physics,2026-11-28,45
 ```
 
-The application loads previous records when it starts and appends new records when study sessions are saved.
+The application loads previously saved records when it starts and appends new study sessions to the CSV file.
+
+This allows study sessions to remain available even after the application is closed and restarted.
 
 ## Input Validation and Error Handling
 
