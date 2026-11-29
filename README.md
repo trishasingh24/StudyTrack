@@ -292,7 +292,8 @@ Future improvements may include study goals, graphical reports, and personalized
 
 ## Demo
 
-**Video walkthrough:** [Add video link here after recording]
+**Video walkthrough:** [Watch StudyTrack Demo](https://youtu.be/wSeurp5HsDM)
+
 
 ## Author
 
